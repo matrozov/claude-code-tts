@@ -1,0 +1,4 @@
+edge-tts
+pymorphy3
+pywin32
+keyboard
