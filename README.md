@@ -127,9 +127,11 @@ type nul > %USERPROFILE%\.claude\tts_output_enabled
 
 | Hotkey | Action |
 |--------|--------|
-| `Ctrl+Shift+→` | Skip current paragraph |
-| `Ctrl+Shift+↓` | Stop all playback, clear queue |
-| `Ctrl+Shift+←` | Pause / resume (also auto-resumes when new text arrives) |
+| `Ctrl+Alt+→` | Skip current paragraph |
+| `Ctrl+Alt+↓` | Stop all playback, clear queue |
+| `Ctrl+Alt+←` | Pause / resume (also auto-resumes when new text arrives) |
+
+Hotkeys are configurable via `HOTKEY_SKIP`, `HOTKEY_STOP`, `HOTKEY_PAUSE` constants in `daemon.py`. Format follows the [keyboard](https://github.com/boppreh/keyboard) library notation (e.g. `ctrl+alt+right`).
 
 ## Configuration
 

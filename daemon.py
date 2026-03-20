@@ -8,10 +8,10 @@ TTS-демон для Claude Code.
   - _synthesizer: синтезирует MP3, пока предыдущий абзац воспроизводится
   - _player: воспроизводит готовые MP3 через ffplay
 
-Глобальные хоткеи:
-  Ctrl+Shift+Right — пропустить текущий абзац, перейти к следующему
-  Ctrl+Shift+Down  — остановить всё воспроизведение, очистить очередь
-  Ctrl+Shift+Left  — пауза / снятие паузы
+Глобальные хоткеи (настраиваются константами HOTKEY_* в начале файла):
+  Ctrl+Alt+Right — пропустить текущий абзац, перейти к следующему
+  Ctrl+Alt+Down  — остановить всё воспроизведение, очистить очередь
+  Ctrl+Alt+Left  — пауза / снятие паузы
 """
 
 import asyncio
@@ -48,6 +48,12 @@ EDGE_VOICE = 'ru-RU-DmitryNeural'
 
 # Таймаут бездействия: демон завершается если не было новых текстов N секунд
 IDLE_TIMEOUT = 30 * 60
+
+# Глобальные хоткеи управления воспроизведением.
+# Формат строк — как принимает библиотека keyboard: https://github.com/boppreh/keyboard
+HOTKEY_SKIP  = 'ctrl+alt+right'
+HOTKEY_STOP  = 'ctrl+alt+down'
+HOTKEY_PAUSE = 'ctrl+alt+left'
 
 _PROCESS_ALL_ACCESS = 0x1F0FFF
 
@@ -238,10 +244,10 @@ class Daemon:
     def _hotkey_listener(self) -> None:
         """Регистрирует глобальные хоткеи управления воспроизведением."""
         import keyboard
-        keyboard.add_hotkey('ctrl+shift+right', self.skip)
-        keyboard.add_hotkey('ctrl+shift+down', self.stop_all)
-        keyboard.add_hotkey('ctrl+shift+left', self.pause_toggle)
-        log('hotkeys registered: Ctrl+Shift+Right=skip, Ctrl+Shift+Down=stop, Ctrl+Shift+Left=pause')
+        keyboard.add_hotkey(HOTKEY_SKIP, self.skip)
+        keyboard.add_hotkey(HOTKEY_STOP, self.stop_all)
+        keyboard.add_hotkey(HOTKEY_PAUSE, self.pause_toggle)
+        log(f'hotkeys registered: {HOTKEY_SKIP}=skip, {HOTKEY_STOP}=stop, {HOTKEY_PAUSE}=pause')
         keyboard.wait()
 
     def _pipe_server(self) -> None:
