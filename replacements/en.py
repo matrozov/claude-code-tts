@@ -60,6 +60,9 @@ _UNIT_PATTERNS = [
 ]
 
 PATTERNS = [
+    # Emoji
+    ('✅',                  'done'),
+
     # Tilde before a number → "approximately"
     (r'~(\d)',              r'approximately \1'),
 

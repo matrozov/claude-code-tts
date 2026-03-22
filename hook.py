@@ -26,9 +26,11 @@ PROJECT_DIR   = os.path.dirname(os.path.abspath(__file__))
 if PROJECT_DIR not in sys.path:
     sys.path.insert(0, PROJECT_DIR)
 
-# pythonw.exe запускает демон без окна консоли; python.exe — запасной вариант
-VENV_PYTHONW  = os.path.join(PROJECT_DIR, '.venv', 'Scripts', 'pythonw.exe')
-VENV_PYTHON   = os.path.join(PROJECT_DIR, '.venv', 'Scripts', 'python.exe')
+# pythonw.exe запускает демон без окна консоли; python.exe — запасной вариант.
+# Берём интерпретатор того же Python, которым запущен сам хук.
+_PYTHON_DIR  = os.path.dirname(sys.executable)
+VENV_PYTHONW = os.path.join(_PYTHON_DIR, 'pythonw.exe')
+VENV_PYTHON  = sys.executable
 DAEMON_SCRIPT = os.path.join(PROJECT_DIR, 'daemon.py')
 
 # Расширенное логирование (тайминги хука). Включить: TTS_DEBUG=1.

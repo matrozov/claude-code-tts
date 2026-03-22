@@ -26,9 +26,12 @@ import threading
 import time
 import uuid
 
+import win32api
+import win32event
 import win32file
 import win32pipe
 import pywintypes
+import winerror
 
 PIPE_NAME      = r'\\.\pipe\claude_code_tts'
 PLAYBACK_SPEED = 1.5
@@ -302,4 +305,10 @@ class Daemon:
 
 
 if __name__ == '__main__':
+    # Именованный мьютекс гарантирует единственный экземпляр демона.
+    # CreateMutex атомарен — при одновременном запуске нескольких Claude
+    # только первый процесс захватит мьютекс, остальные тихо завершатся.
+    _mutex = win32event.CreateMutex(None, True, 'claude_code_tts_daemon')
+    if win32api.GetLastError() == winerror.ERROR_ALREADY_EXISTS:
+        sys.exit(0)
     Daemon().run()
